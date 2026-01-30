@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Mini Compiler + Debug Quiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+</head>
+
+<body>
+
+    <main class="w-screen min-h-screen flex flex-col py-4 gap-4 px-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-center">JavaScript Mini Compiler & Debug Quiz</h1>
+
+        <div class="flex flex-col md:flex-row gap-6 w-full justify-center">
+            <div class="flex-1 flex flex-col gap-2">
+                <div class="editor-wrapper">
+                    <div id="lineNumbers" class="line-numbers"><span>1</span></div>
+                    <div id="editor" class="editor" contenteditable="true">console.log("Write JS code here!");</div>
+                </div>
+                <div class="flex gap-2 justify-end">
+                    <button onclick="runCode()">Run</button>
+                </div>
+                <pre id="output"></pre>
+            </div>
+
+            <div class="flex-1 flex flex-col gap-2">
+                <button id="startQuizBtn">Start Debug Quiz</button>
+                <div id="quizOutput" class="flex flex-col gap-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="overlay" class="overlay"></div>
+    <div id="modal" class="modal">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <button onclick="closeModal()">Close</button>
+    </div>
+
+    <script src="/compiler.js"></script>
+</body>
+
+</html>
